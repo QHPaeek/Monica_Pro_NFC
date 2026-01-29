@@ -108,8 +108,11 @@ int main(void)
   MX_X_CUBE_NFC6_Init();
   /* USER CODE BEGIN 2 */
   MX_USB_DEVICE_Init();
-  LCD_Init();
-  lcd_draw_string_5x7(1, 0, "Monica Init Compelet!");
+  OLED_Init();
+  OLED_Fill(0,0,256,64,0x00);
+  HAL_Delay(1000);
+  OLED_ShowString(76,32,"ZJY OLED TEST",16,0);
+  HAL_Delay(1000);
   /* USER CODE END 2 */
 
   /* Infinite loop */
