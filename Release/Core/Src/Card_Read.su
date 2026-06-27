@@ -1,0 +1,13 @@
+../Core/Src/Card_Read.c:42:10:Get_Card_ATQA	8	static
+../Core/Src/Card_Read.c:152:6:mifare_ul_read	16	static
+../Core/Src/Card_Read.c:473:9:APDU_check_response	0	static
+../Core/Src/Card_Read.c:537:12:nfcfReadBlock_default	120	static
+../Core/Src/Card_Read.c:708:12:nfcvReadBlock	32	static
+../Core/Src/Card_Read.c:718:12:nfcvWriteBlock	24	static
+../Core/Src/Card_Read.c:727:12:mifareAuthenticate	24	static
+../Core/Src/Card_Read.c:739:12:mifareReadBlock	32	static
+../Core/Src/Card_Read.c:47:6:mifare_pre_read	64	static
+../Core/Src/Card_Read.c:770:12:IsoDepBlockingTxRx	96	static
+../Core/Src/Card_Read.c:436:6:T_Union_Read	200	static
+../Core/Src/Card_Read.c:174:6:Card_Poll	80	static
+../Core/Src/Card_Read.c:812:6:rng_init	0	static

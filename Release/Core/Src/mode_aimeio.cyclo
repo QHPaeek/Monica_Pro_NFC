@@ -1,0 +1,2 @@
+../Core/Src/mode_aimeio.c:45:9:AimeIO_packet_check	5
+../Core/Src/mode_aimeio.c:74:6:AimeIO_process	9

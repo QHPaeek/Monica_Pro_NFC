@@ -1,0 +1,12 @@
+../Drivers/BSP/custom/custom.c:90:9:BSP_GetVersion	1
+../Drivers/BSP/custom/custom.c:107:9:BSP_PB_Init	4
+../Drivers/BSP/custom/custom.c:147:9:BSP_PB_DeInit	1
+../Drivers/BSP/custom/custom.c:165:9:BSP_PB_GetState	1
+../Drivers/BSP/custom/custom.c:174:6:BSP_PB_IRQHandler	1
+../Drivers/BSP/custom/custom.c:184:13:BSP_PB_Callback	1
+../Drivers/BSP/custom/custom.c:197:13:BUTTON_USER_EXTI_Callback	1
+../Drivers/BSP/custom/custom.c:256:9:BSP_COM_DeInit	2
+../Drivers/BSP/custom/custom.c:293:26:MX_USART6_UART_Init	1
+../Drivers/BSP/custom/custom.c:218:9:BSP_COM_Init	2
+../Drivers/BSP/custom/custom.c:395:9:BSP_COM_SelectLogPort	2
+../Drivers/BSP/custom/custom.c:441:5:__io_putchar	1

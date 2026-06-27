@@ -1,0 +1,2 @@
+../Core/Src/flash.c:23:6:flash_write	56	static
+../Core/Src/flash.c:51:6:flash_read	16	static

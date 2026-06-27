@@ -1,0 +1,2 @@
+../Core/Src/fonts.c:11:10:FontMap_Find	4
+../Core/Src/fonts.c:88:10:FontMap_SPI_Find	4

@@ -1,0 +1,12 @@
+../Core/Src/mcc_crypto.c:120:9:mccLfsrUpdateBit	32	static
+../Core/Src/mcc_crypto.c:152:9:mccLfsrUpdateByte	24	static
+../Core/Src/mcc_crypto.c:166:10:mccLfsrUpdate	40	static
+../Core/Src/mcc_crypto.c:181:10:mccPrng	24	static
+../Core/Src/mcc_crypto.c:204:6:mccCryptoInit	48	static
+../Core/Src/mcc_crypto.c:238:6:mccCryptoReset	16	static
+../Core/Src/mcc_crypto.c:254:6:mccCryptoAuthInit	24	static
+../Core/Src/mcc_crypto.c:277:6:mccCryptoAuthReinit	32	static
+../Core/Src/mcc_crypto.c:300:6:mccCryptoTranscode	32	static
+../Core/Src/mcc_crypto.c:316:9:mccCryptoIsActive	16	static
+../Core/Src/mcc_crypto.c:321:6:mccCryptoSetActive	16	static
+../Core/Src/mcc_crypto.c:353:13:correctLfsrValues	16	static

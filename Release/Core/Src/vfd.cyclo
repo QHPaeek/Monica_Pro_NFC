@@ -1,0 +1,4 @@
+../Core/Src/vfd.c:22:6:vfd_serial_packet_check	3
+../Core/Src/vfd.c:120:5:utf8_to_unicode	5
+../Core/Src/vfd.c:139:6:VFD_printf	10
+../Core/Src/vfd.c:191:6:VFD_ShowEncodedArray	9
