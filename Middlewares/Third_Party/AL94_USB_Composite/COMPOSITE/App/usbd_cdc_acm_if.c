@@ -25,6 +25,7 @@
 /* USER CODE BEGIN INCLUDE */
 //#include "usart.h"
 //#include "tim.h"
+#include "mode_manager.h"
 /* USER CODE END INCLUDE */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -90,7 +91,7 @@
 
 /* USER CODE BEGIN PRIVATE_VARIABLES */
 
-#define APP_RX_DATA_SIZE 128
+#define APP_RX_DATA_SIZE 256
 #define APP_TX_DATA_SIZE 128
 
 /** RX buffer for USB */
@@ -104,6 +105,7 @@ USBD_CDC_ACM_LineCodingTypeDef Line_Coding[NUMBER_OF_CDC];
 uint32_t Write_Index[NUMBER_OF_CDC]; /* keep track of received data over UART */
 uint32_t Read_Index[NUMBER_OF_CDC];  /* keep track of sent data to USB */
 
+uint8_t Com_Feature[NUMBER_OF_CDC];
 /* USER CODE END PRIVATE_VARIABLES */
 
 /**
@@ -339,15 +341,15 @@ static int8_t CDC_Control(uint8_t cdc_ch, uint8_t cmd, uint8_t *pbuf, uint16_t l
     break;
 
   case CDC_SET_COMM_FEATURE:
-
+//	  Com_Feature[cdc_ch] = pbuf[0];
     break;
 
   case CDC_GET_COMM_FEATURE:
-
+//	  pbuf[0] = Com_Feature[cdc_ch];
     break;
 
   case CDC_CLEAR_COMM_FEATURE:
-
+//	  Com_Feature[cdc_ch] = 0;
     break;
 
     /*******************************************************************************/
@@ -422,11 +424,32 @@ static int8_t CDC_Receive(uint8_t cdc_ch, uint8_t *Buf, uint32_t *Len)
 {
   /* USER CODE BEGIN 6 */
   //HAL_UART_Transmit_DMA(CDC_CH_To_UART_Handle(cdc_ch), Buf, *Len);
-  CDC_Transmit(cdc_ch, Buf, *Len); // echo back on same channel
-
-  USBD_CDC_SetRxBuffer(cdc_ch, &hUsbDevice, &Buf[0]);
-  USBD_CDC_ReceivePacket(cdc_ch, &hUsbDevice);
-  return (USBD_OK);
+//  CDC_Transmit(cdc_ch, Buf, *Len); // echo back on same channel
+	if(Reader.CDC_Len_Receive == 64)
+	{
+		for( uint32_t i = 0; i < *Len; i ++ ){
+			Reader.CDC_Buffer_Receive[i + 64] = Buf[i];
+		}
+		Reader.CDC_Len_Receive += *Len;
+	}
+	else if(Reader.CDC_Len_Receive == 128){
+		for( uint32_t i = 0; i < *Len; i ++ ){
+			Reader.CDC_Buffer_Receive[i + 128] = Buf[i];
+		}
+		Reader.CDC_Len_Receive += *Len;
+	}
+	else{
+		for( uint32_t i = 0; i < *Len; i ++ ){
+			Reader.CDC_Buffer_Receive[i] = Buf[i];
+		}
+		Reader.CDC_Len_Receive = *Len;
+	}
+	if(*Len != 64){
+		Reader_CDC_IRQHandler(Reader.CDC_Buffer_Receive, Reader.CDC_Len_Receive);
+	}
+	USBD_CDC_SetRxBuffer(cdc_ch, &hUsbDevice, &Buf[0]);
+	USBD_CDC_ReceivePacket(cdc_ch, &hUsbDevice);
+	return (USBD_OK);
   /* USER CODE END 6 */
 }
 
@@ -465,9 +488,9 @@ uint8_t CDC_Transmit(uint8_t ch, uint8_t *Buf, uint16_t Len)
   extern USBD_CDC_ACM_HandleTypeDef CDC_ACM_Class_Data[];
   USBD_CDC_ACM_HandleTypeDef *hcdc = NULL;
   hcdc = &CDC_ACM_Class_Data[ch];
-  if (hcdc->TxState != 0)
+  while (hcdc->TxState != 0)
   {
-    return USBD_BUSY;
+//    return USBD_BUSY;
   }
   USBD_CDC_SetTxBuffer(ch, &hUsbDevice, Buf, Len);
   result = USBD_CDC_TransmitPacket(ch, &hUsbDevice);

@@ -129,23 +129,23 @@ int main(void)
 
   MX_X_CUBE_NFC6_Process();
     /* USER CODE BEGIN 3 */
-  //  VFD_printf(0,0,"電子決済できますPASELI");
-    // Big5 编码：這是一個繁體中文測試 (10个字符，20字节)
-    unsigned char test_euckr[] = {
-        0xBE, 0xC8, // 안
-        0xB3, 0xE7, // 하
-        0xBC, 0xBC, // 세
-        0xBF, 0xE4, // 요
-        0xC7, 0xD1, // 한
-        0xB1, 0xB1, // 국
-        0xBE, 0xEE, // 어
-        0xBD, 0xC0, // 입
-        0xB4, 0xCF, // 니
-        0xDA, 0xD1, // 다
-        0x00
-    };
-//
-    VFD_ShowEncodedArray(0,0,test_euckr, 21, EUC_KR_DICT_OFFSET, EUC_KR_DICT_COUNT);
+    VFD_printf(0,0,"電子決済できます");
+
+//    unsigned char test_euckr[] = {
+//        0xBE, 0xC8, // 안
+//        0xB3, 0xE7, // 하
+//        0xBC, 0xBC, // 세
+//        0xBF, 0xE4, // 요
+//        0xC7, 0xD1, // 한
+//        0xB1, 0xB1, // 국
+//        0xBE, 0xEE, // 어
+//        0xBD, 0xC0, // 입
+//        0xB4, 0xCF, // 니
+//        0xDA, 0xD1, // 다
+//        0x00
+//    };
+////
+//    VFD_ShowEncodedArray(0,0,test_euckr, 21, EUC_KR_DICT_OFFSET, EUC_KR_DICT_COUNT);
   	  while(1){
   		  Card_Poll();
   		  Mode_Poll();

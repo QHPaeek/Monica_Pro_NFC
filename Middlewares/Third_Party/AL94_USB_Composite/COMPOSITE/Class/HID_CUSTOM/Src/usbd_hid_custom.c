@@ -278,7 +278,7 @@ __ALIGN_BEGIN static uint8_t USBD_CUSTOM_HID_OtherSpeedCfgDesc[USB_CUSTOM_HID_CO
         0x02,                     /* bNumEndpoints */
         0x03,                     /* bInterfaceClass: CUSTOM_HID */
         0x00,                     /* bInterfaceSubClass : 1=BOOT, 0=no boot */
-        0x00,                     /* nInterfaceProtocol : 0=none, 1=keyboard, 2=mouse */
+        0x01,                     /* nInterfaceProtocol : 0=none, 1=keyboard, 2=mouse */
         _CUSTOM_HID_STR_DESC_IDX, /* iInterface: Index of string descriptor */
         /******************** Descriptor of CUSTOM_HID *************************/
         /* 18 */
@@ -312,9 +312,9 @@ __ALIGN_BEGIN static uint8_t USBD_CUSTOM_HID_OtherSpeedCfgDesc[USB_CUSTOM_HID_CO
                                  /* 41 */
 };
 
-/* USB CUSTOM_HID device Configuration Descriptor */
+
 __ALIGN_BEGIN static uint8_t USBD_CUSTOM_HID_Desc[USB_CUSTOM_HID_DESC_SIZ] __ALIGN_END =
-    {
+{
         /* 18 */
         0x09,                       /* bLength: CUSTOM_HID Descriptor size */
         CUSTOM_HID_DESCRIPTOR_TYPE, /* bDescriptorType: CUSTOM_HID */
@@ -685,7 +685,8 @@ static uint8_t USBD_CUSTOM_HID_DataOut(USBD_HandleTypeDef *pdev, uint8_t epnum)
   /* USB data will be immediately processed, this allow next USB traffic being
   NAKed till the end of the application processing */
   ((USBD_CUSTOM_HID_ItfTypeDef *)pdev->pUserData_HID_Custom)->OutEvent(hhid->Report_buf[0], hhid->Report_buf[1]);
-
+  Reader_HID_IRQHandler(hhid->Report_buf);
+  USBD_LL_PrepareReceive(pdev,_CUSTOM_HID_OUT_EP ,hhid->Report_buf,USBD_CUSTOMHID_OUTREPORT_BUF_SIZE);
   return (uint8_t)USBD_OK;
 }
 
