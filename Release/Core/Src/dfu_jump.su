@@ -1,0 +1,2 @@
+../Core/Src/dfu_jump.c:31:36:dfu_jump	0	static,ignoring_inline_asm
+../Core/Src/dfu_jump.c:40:6:Jump_To_DFU_Bootloader	8	static,ignoring_inline_asm

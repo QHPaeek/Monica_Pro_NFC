@@ -1,6 +1,8 @@
 ../Core/Src/mode_spice_api.c:24:6:hex2str	2
-../Core/Src/mode_spice_api.c:34:6:spice_iso14443_process	10
-../Core/Src/mode_spice_api.c:63:6:spice_felice_process	2
-../Core/Src/mode_spice_api.c:76:6:spice_iso15693_process	2
-../Core/Src/mode_spice_api.c:111:6:spice_request	3
-../Core/Src/mode_spice_api.c:123:9:spice_request_check	17
+../Core/Src/mode_spice_api.c:33:6:spice_iso14443_process	15
+../Core/Src/mode_spice_api.c:65:6:spice_felice_process	2
+../Core/Src/mode_spice_api.c:78:6:spice_icode_process	2
+../Core/Src/mode_spice_api.c:91:6:spice_cardio_send	2
+../Core/Src/mode_spice_api.c:100:6:spice_cardio_send_14443	16
+../Core/Src/mode_spice_api.c:125:6:spice_request	1
+../Core/Src/mode_spice_api.c:128:9:spice_request_check	17

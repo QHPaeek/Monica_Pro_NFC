@@ -1,0 +1,2 @@
+../Composite/screen_ui.c:14:6:Screen_UI_Init	16	static
+../Composite/screen_ui.c:27:6:Screen_UI_Poll	16	static

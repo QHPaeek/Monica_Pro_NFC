@@ -1,4 +1,0 @@
-../Core/Src/vfd.c:22:6:vfd_serial_packet_check	16	static
-../Core/Src/vfd.c:120:5:utf8_to_unicode	24	static
-../Core/Src/vfd.c:139:6:VFD_printf	296	static
-../Core/Src/vfd.c:191:6:VFD_ShowEncodedArray	40	static

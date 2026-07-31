@@ -1,4 +1,0 @@
-../Core/Src/spi_flash.c:14:6:SPI_Flash_Test	16	static
-../Core/Src/spi_flash.c:31:6:SPI_Flash_ReadData	32	static
-../Core/Src/spi_flash.c:48:10:SPI_Flash_Read_INT32	24	static
-../Core/Src/spi_flash.c:67:6:SPI_Flash_GetGlyph	24	static

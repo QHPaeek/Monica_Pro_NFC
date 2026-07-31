@@ -16,10 +16,10 @@
 
 FlashData Flash;
 
-const uint8_t default_setting[5] = {0xf0,0xff,0xfe,0x7f,0xfe};
+const uint8_t default_setting[7] = {0x50,0x00,0xf0,0xff,0x7e,0x7f,0xfe};
 
 
-/* 写入 16 字节（4 个 uint32_t） */
+/* write 16 bytes (4 uint32_t) */
 void flash_write(uint32_t data[4])
 {
     HAL_FLASH_Unlock();
@@ -30,11 +30,10 @@ void flash_write(uint32_t data[4])
     erase.TypeErase    = FLASH_TYPEERASE_SECTORS;
     erase.Sector       = FLASH_SECTOR_TARGET;
     erase.NbSectors    = 1;
-    erase.VoltageRange = FLASH_VOLTAGE_RANGE_3;  // F401 通常用 RANGE_3
+    erase.VoltageRange = FLASH_VOLTAGE_RANGE_3;
 
     HAL_FLASHEx_Erase(&erase, &SectorError);
 
-    /* 写入四个 32bit */
     for (int i = 0; i < 4; i++)
     {
         HAL_FLASH_Program(
@@ -47,7 +46,7 @@ void flash_write(uint32_t data[4])
     HAL_FLASH_Lock();
 }
 
-/* 读取 16 字节 */
+/* read 16 bytes */
 void flash_read(uint8_t* data)
 {
     memcpy(

@@ -8,6 +8,8 @@
 #include "stdlib.h"
 #include "fonts.h"
 #include "spi.h"
+#include <stdio.h>
+#include <stdarg.h>
 
 #define SCREEN_WIDTH 256
 
@@ -474,5 +476,32 @@ void OLED_Display_On(void)
     OLED_WR_REG(0xAF); // Display ON
 }
 
+void OLED_Printf(uint16_t x, uint16_t y, const char *format, ...)
+{
+    char buf[128];
+    va_list args;
 
+    va_start(args, format);
+    vsnprintf(buf, sizeof(buf), format, args);
+    va_end(args);
 
+    OLED_ShowString(x, y, (uint8_t *)buf, 16, 0);
+}
+
+#define SCR_WIDTH  256
+#define CHAR_WIDTH   8
+
+void OLED_PrintfCenter(uint16_t y, const char *format, ...)
+{
+    char buf[256];
+    va_list args;
+
+    va_start(args, format);
+    vsnprintf(buf, sizeof(buf), format, args);
+    va_end(args);
+
+    uint16_t pixel_w = (uint16_t)strlen(buf) * CHAR_WIDTH;
+    uint16_t x = (pixel_w >= SCR_WIDTH) ? 0 : (SCR_WIDTH - pixel_w) / 2;
+
+    OLED_ShowString(x, y, (uint8_t *)buf, 16, 0);
+}

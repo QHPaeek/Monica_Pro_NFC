@@ -35,6 +35,8 @@
 #include "mode_manager.h"
 #include "flash.h"
 #include "font_asset.h"
+#include "dfu_jump.h"
+#include "LED.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -55,7 +57,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+extern uint8_t dfu_flag;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -77,7 +79,6 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -112,12 +113,12 @@ int main(void)
   MX_USB_DEVICE_Init();
   LED_Init();
   LED_show(128,128,128);
-  OLED_Init();
-  HAL_Delay(100);
-  OLED_Fill(0,0,256,64,0x0);
-  HAL_Delay(1000);
-//  OLED_ShowString(0,0,"Monica Pro Powered",16,0);
-  HAL_Delay(1000);
+  Screen_UI_Init();
+  flash_read(Flash.raw_flash_byte);
+  if(Flash.firmversion_1 != FIRMWARE_VISION){
+	  memcpy(Flash.raw_flash_byte,default_setting,7);
+  }
+  flash_write(Flash.raw_flash_word);
   LED_show(0,0,0);
   /* USER CODE END 2 */
 
@@ -129,29 +130,15 @@ int main(void)
 
   MX_X_CUBE_NFC6_Process();
     /* USER CODE BEGIN 3 */
-    VFD_printf(0,0,"電子決済できます");
+//    VFD_printf(0,0,"電子決済できます");
 
-//    unsigned char test_euckr[] = {
-//        0xBE, 0xC8, // 안
-//        0xB3, 0xE7, // 하
-//        0xBC, 0xBC, // 세
-//        0xBF, 0xE4, // 요
-//        0xC7, 0xD1, // 한
-//        0xB1, 0xB1, // 국
-//        0xBE, 0xEE, // 어
-//        0xBD, 0xC0, // 입
-//        0xB4, 0xCF, // 니
-//        0xDA, 0xD1, // 다
-//        0x00
-//    };
-////
-//    VFD_ShowEncodedArray(0,0,test_euckr, 21, EUC_KR_DICT_OFFSET, EUC_KR_DICT_COUNT);
   	  while(1){
   		  Card_Poll();
   		  Mode_Poll();
-  		  //JumpToDFU_Debug();
-//  		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_0);
-//  		  HAL_Delay(1000);
+  		  Screen_UI_Poll();
+  		  if(dfu_flag){
+  			  Jump_To_DFU_Bootloader();
+  		  }
   	  }
   }
   /* USER CODE END 3 */

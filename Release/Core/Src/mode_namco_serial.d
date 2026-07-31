@@ -53,7 +53,8 @@ Core/Src/mode_namco_serial.o: ../Core/Src/mode_namco_serial.c \
  ../Middlewares/ST/rfal/Inc/rfal_isoDep.h \
  ../Middlewares/ST/rfal/Inc/rfal_nfcb.h \
  ../Drivers/BSP/Components/ST25R3916/st_errno.h \
- ../Drivers/BSP/Components/ST25R3916/utils.h ../Core/Inc/mcc.h
+ ../Drivers/BSP/Components/ST25R3916/utils.h ../Core/Inc/mcc.h \
+ ../Core/Inc/mode_namco_serial.h
 ../Core/Inc/Card_Reader.h:
 ../Middlewares/ST/rfal/Inc/rfal_utils.h:
 ../X-CUBE-NFC6/Target/rfal_platform.h:
@@ -119,3 +120,4 @@ Core/Src/mode_namco_serial.o: ../Core/Src/mode_namco_serial.c \
 ../Drivers/BSP/Components/ST25R3916/st_errno.h:
 ../Drivers/BSP/Components/ST25R3916/utils.h:
 ../Core/Inc/mcc.h:
+../Core/Inc/mode_namco_serial.h:

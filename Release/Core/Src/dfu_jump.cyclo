@@ -1,0 +1,2 @@
+../Core/Src/dfu_jump.c:31:36:dfu_jump	1
+../Core/Src/dfu_jump.c:40:6:Jump_To_DFU_Bootloader	2

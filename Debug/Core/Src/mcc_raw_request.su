@@ -1,3 +1,0 @@
-../Core/Src/mcc_raw_request.c:76:8:mccSendRawRequest	64	static
-../Core/Src/mcc_raw_request.c:132:17:mccCopyToRawBuffer	32	static
-../Core/Src/mcc_raw_request.c:168:17:mccExtractMessage	40	static

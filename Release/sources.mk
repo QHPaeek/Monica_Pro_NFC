@@ -23,6 +23,7 @@ OBJCOPY_BIN :=
 
 # Every subdirectory with source files must be described here
 SUBDIRS := \
+Composite \
 Core/Src \
 Core/Startup \
 Drivers/BSP/Components/ST25R3916 \

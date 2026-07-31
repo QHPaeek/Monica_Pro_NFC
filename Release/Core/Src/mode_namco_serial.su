@@ -1,2 +1,11 @@
-../Core/Src/mode_namco_serial.c:40:9:namco_packet_check	8	static
-../Core/Src/mode_namco_serial.c:58:6:namco_packet_process	72	static
+../Core/Src/mode_namco_serial.c:36:6:PN532_ParseFrame	24	static
+../Core/Src/mode_namco_serial.c:99:9:namco_packet_check	8	static
+../Core/Src/mode_namco_serial.c:397:6:PN532_SendResponse	104	static
+../Core/Src/mode_namco_serial.c:241:6:pn532_in_data_exchange_proc	48	static
+../Core/Src/mode_namco_serial.c:371:6:namco_read_felica	56	static
+../Core/Src/mode_namco_serial.c:458:6:pn532_rsp_list_passive_target_type_a	24	static
+../Core/Src/mode_namco_serial.c:482:6:pn532_rsp_list_passive_target_felica	32	static
+../Core/Src/mode_namco_serial.c:511:6:namco_led_service	8	static
+../Core/Src/mode_namco_serial.c:623:6:led_set_mode	8	static
+../Core/Src/mode_namco_serial.c:631:6:setLEDMode	0	static
+../Core/Src/mode_namco_serial.c:106:6:namco_packet_process	24	static

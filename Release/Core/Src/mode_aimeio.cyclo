@@ -1,2 +1,9 @@
-../Core/Src/mode_aimeio.c:45:9:AimeIO_packet_check	5
-../Core/Src/mode_aimeio.c:74:6:AimeIO_process	9
+../Core/Src/mode_aimeio.c:33:9:AimeIO_packet_check	3
+../Core/Src/mode_aimeio.c:171:6:AimeIO_Transmit	1
+../Core/Src/mode_aimeio.c:42:9:AimeIO_process	8
+../Core/Src/mode_aimeio.c:81:6:AimeIO_FindCard_Mifare	12
+../Core/Src/mode_aimeio.c:109:6:AimeIO_FindCard_AIC	2
+../Core/Src/mode_aimeio.c:120:6:AimeIO_FindCard_Flica	1
+../Core/Src/mode_aimeio.c:130:6:AimeIO_FindCard_Compatible	4
+../Core/Src/mode_aimeio.c:155:6:AimeIO_No_Card	1
+../Core/Src/mode_aimeio.c:163:6:AimeIO_Write_Card_Respond	1

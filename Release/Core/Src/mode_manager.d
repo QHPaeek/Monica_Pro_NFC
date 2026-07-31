@@ -46,7 +46,20 @@ Core/Src/mode_manager.o: ../Core/Src/mode_manager.c \
  ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Core/Inc/usbd_def.h \
  ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Target/usbd_conf.h \
  ../Core/Inc/mode_sega_serial.h ../Core/Inc/mode_manager.h \
- ../Core/Inc/flash.h
+ ../Core/Inc/flash.h \
+ ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/App/usbd_hid_custom_if.h \
+ ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Class/HID_CUSTOM/Inc/usbd_hid_custom.h \
+ ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Core/Inc/usbd_ioreq.h \
+ ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Core/Inc/usbd_def.h \
+ ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Core/Inc/usbd_core.h \
+ ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Core/Inc/usbd_ioreq.h \
+ ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Core/Inc/usbd_ctlreq.h \
+ ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/App/usbd_cdc_acm_if.h \
+ ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Class/CDC_ACM/Inc/usbd_cdc_acm.h \
+ ../Composite/AL94.I-CUBE-USBD-COMPOSITE_conf.h \
+ ../Core/Inc/mode_spice_api.h ../Core/Inc/mode_namco_serial.h \
+ ../Core/Inc/mode_aimeio.h ../Core/Inc/LED.h ../Core/Inc/dma.h \
+ ../Core/Inc/tim.h
 ../Core/Inc/mode_manager.h:
 ../Core/Inc/usart.h:
 ../Core/Inc/main.h:
@@ -106,3 +119,19 @@ Core/Src/mode_manager.o: ../Core/Src/mode_manager.c \
 ../Core/Inc/mode_sega_serial.h:
 ../Core/Inc/mode_manager.h:
 ../Core/Inc/flash.h:
+../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/App/usbd_hid_custom_if.h:
+../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Class/HID_CUSTOM/Inc/usbd_hid_custom.h:
+../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Core/Inc/usbd_ioreq.h:
+../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Core/Inc/usbd_def.h:
+../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Core/Inc/usbd_core.h:
+../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Core/Inc/usbd_ioreq.h:
+../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Core/Inc/usbd_ctlreq.h:
+../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/App/usbd_cdc_acm_if.h:
+../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Class/CDC_ACM/Inc/usbd_cdc_acm.h:
+../Composite/AL94.I-CUBE-USBD-COMPOSITE_conf.h:
+../Core/Inc/mode_spice_api.h:
+../Core/Inc/mode_namco_serial.h:
+../Core/Inc/mode_aimeio.h:
+../Core/Inc/LED.h:
+../Core/Inc/dma.h:
+../Core/Inc/tim.h:

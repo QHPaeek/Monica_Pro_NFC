@@ -54,7 +54,7 @@ Core/Src/mode_spice_api.o: ../Core/Src/mode_spice_api.c \
  ../Middlewares/ST/rfal/Inc/rfal_nfcb.h \
  ../Drivers/BSP/Components/ST25R3916/st_errno.h \
  ../Drivers/BSP/Components/ST25R3916/utils.h ../Core/Inc/mcc.h \
- ../Core/Inc/Flash.h ../Core/Inc/LED.h ../Core/Inc/dma.h \
+ ../Core/Inc/flash.h ../Core/Inc/LED.h ../Core/Inc/dma.h \
  ../Core/Inc/main.h ../Core/Inc/tim.h ../Core/Inc/mode_manager.h \
  ../Core/Inc/usart.h \
  ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/App/usb_device.h \
@@ -125,7 +125,7 @@ Core/Src/mode_spice_api.o: ../Core/Src/mode_spice_api.c \
 ../Drivers/BSP/Components/ST25R3916/st_errno.h:
 ../Drivers/BSP/Components/ST25R3916/utils.h:
 ../Core/Inc/mcc.h:
-../Core/Inc/Flash.h:
+../Core/Inc/flash.h:
 ../Core/Inc/LED.h:
 ../Core/Inc/dma.h:
 ../Core/Inc/main.h:

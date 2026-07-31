@@ -59,7 +59,8 @@ Core/Src/Card_Read.o: ../Core/Src/Card_Read.c ../Core/Inc/Card_Reader.h \
  ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Core/Inc/usbd_def.h \
  ../Middlewares/Third_Party/AL94_USB_Composite/COMPOSITE/Target/usbd_conf.h \
  ../Core/Inc/mode_sega_serial.h ../Core/Inc/mode_manager.h \
- ../Core/Inc/flash.h
+ ../Core/Inc/flash.h ../Core/Inc/mode_spice_api.h ../Core/Inc/LED.h \
+ ../Core/Inc/dma.h ../Core/Inc/tim.h ../Core/Inc/mode_aimeio.h
 ../Core/Inc/Card_Reader.h:
 ../Middlewares/ST/rfal/Inc/rfal_utils.h:
 ../X-CUBE-NFC6/Target/rfal_platform.h:
@@ -134,3 +135,8 @@ Core/Src/Card_Read.o: ../Core/Src/Card_Read.c ../Core/Inc/Card_Reader.h \
 ../Core/Inc/mode_sega_serial.h:
 ../Core/Inc/mode_manager.h:
 ../Core/Inc/flash.h:
+../Core/Inc/mode_spice_api.h:
+../Core/Inc/LED.h:
+../Core/Inc/dma.h:
+../Core/Inc/tim.h:
+../Core/Inc/mode_aimeio.h:

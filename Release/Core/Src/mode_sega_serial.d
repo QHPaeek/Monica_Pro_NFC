@@ -60,7 +60,7 @@ Core/Src/mode_sega_serial.o: ../Core/Src/mode_sega_serial.c \
  ../Middlewares/ST/rfal/Inc/rfal_nfcb.h \
  ../Drivers/BSP/Components/ST25R3916/st_errno.h \
  ../Drivers/BSP/Components/ST25R3916/utils.h ../Core/Inc/mcc.h \
- ../Core/Inc/mcc.h
+ ../Core/Inc/mcc.h ../Core/Inc/mode_spice_api.h
 ../Core/Inc/mode_sega_serial.h:
 ../Core/Inc/mode_manager.h:
 ../Core/Inc/usart.h:
@@ -135,3 +135,4 @@ Core/Src/mode_sega_serial.o: ../Core/Src/mode_sega_serial.c \
 ../Drivers/BSP/Components/ST25R3916/utils.h:
 ../Core/Inc/mcc.h:
 ../Core/Inc/mcc.h:
+../Core/Inc/mode_spice_api.h:
